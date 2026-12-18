@@ -4,6 +4,8 @@
 
 Voltup is a 2D electric dirt bike stunt game. Hold a wheelie, link tricks, and bank your points to earn coins for bike upgrades and outfits.
 
+**[Play online](https://snaccksy-gpt.github.io/Voltup/)** on PC or phone. The game selects keyboard or touch controls automatically. You can override it under **Settings → Input device**.
+
 ## Download
 
 | Platform | File | How to play |
