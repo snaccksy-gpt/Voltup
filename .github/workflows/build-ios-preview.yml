@@ -1,0 +1,49 @@
+name: Build iPhone preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/build-ios-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Download the published Xcode project
+        env:
+          PROJECT_SHA256: 40a02e95b583b54841ea7dc9b0b74dc31419d12b8563e6c7db7454b062984917
+        run: |
+          set -euo pipefail
+          mkdir ios
+          curl --fail --location --retry 3 --output project.zip \
+            https://github.com/snaccksy-gpt/Voltup/releases/download/v1.1.0/VoltUp-IOS.zip
+          echo "$PROJECT_SHA256  project.zip" | shasum -a 256 -c
+          unzip -q project.zip -d ios
+      - name: Build for iPhone
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/Voltup.xcodeproj -target Voltup \
+            -configuration Release -sdk iphoneos \
+            "CONFIGURATION_BUILD_DIR=$RUNNER_TEMP/voltup-ios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/voltup-ios/Voltup.app"
+          test -f "$app/Voltup"
+          test -s "$app/Voltup.pck"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Info.plist"
+          file "$app/Voltup"
+          mkdir Payload
+          ditto "$app" Payload/Voltup.app
+          ditto -c -k --keepParent Payload VoltUp-iPhone-unsigned.ipa
+      - name: Save unsigned test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoltUp-iPhone-unsigned
+          path: VoltUp-iPhone-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
