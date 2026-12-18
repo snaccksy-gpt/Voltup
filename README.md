@@ -14,11 +14,11 @@ Voltup is a 2D electric dirt bike stunt game. Hold a wheelie, link tricks, and b
 | Android 7.0 or later | `VoltUp-android.apk` | Install the APK and play in landscape. |
 | iPhone developer preview | `VoltUp-IOS.zip` | Build and sign the Xcode project on a Mac. |
 
-All three downloads are available in the [Voltup 1.1 release](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0). The Android build uses touch controls and installs directly from the APK.
+Get the current Windows and Android builds from [Voltup 1.2](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.2.0). For iPhone, use the browser link above or see the earlier [iOS developer preview](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0).
 
 ## Patch notes
 
-**1.1 · iOS developer preview** adds an iPhone build target. The [Xcode project](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0) requires a Mac and Apple signing before it can be installed on an iPhone.
+**1.2** adds three rides, a star-based progression system, animated menus, and a reorganized Shop and Garage.
 
 [Read the full patch notes](PATCH-NOTES.md)
 
@@ -27,9 +27,14 @@ All three downloads are available in the [Voltup 1.1 release](https://github.com
 - **Sunset Coast** rewards long wheelies.
 - **Redrock Pass** boosts trick scoring at speed.
 - **Neon District** boosts rewards for stance switches.
+- **Storm Docks** reduces grip in wet weather.
+- **Hollybell Village** rewards tricks through Christmas gift gates.
+- **Ironworks Sprint** is a 90-second score challenge.
 - **Tutorial** covers lifting at different speeds, balancing, trick combos, shopping, and upgrades.
 
-![Voltup level selection with Redrock Pass selected](media/levels.png)
+![Voltup level selection showing Hollybell Village](media/hollybell-village.png)
+
+![Shop tabs showing rear suspension color options](media/shop-tabs.png)
 
 ## Controls
 

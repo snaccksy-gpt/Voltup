@@ -1,5 +1,27 @@
 # Patch notes
 
+## 1.2 · New rides and a better garage
+
+### Levels and progression
+
+- Added a second level page with **Storm Docks**, **Hollybell Village**, and **Ironworks Sprint**. Switch pages with the tabs or arrow buttons.
+- Storm Docks lowers grip in the rain. Hollybell Village awards a combo bonus at Christmas gift gates. Ironworks Sprint gives you 90 seconds and banks a surviving combo at the buzzer.
+- The Tutorial comes first and unlocks Sunset Coast. Earn one star to open the next ride. Stage bests award stars at **50,000**, **100,000**, and **200,000** banked points. Previous unlocks are preserved.
+
+### UI and customization
+
+- Refreshed the menus with animated transitions, a warmer arcade palette, and spinning preview wheels.
+- Added Shop tabs for bike models, frames, body panels, forks, suspension, rims, seats, decals, and the balance controller. Purchased parts can be previewed, equipped, or reset in the Garage.
+- Added outfits, gloves, visor tints, and more bike finishes. Forks and suspension springs can be colored independently.
+
+### Riding and animation
+
+- Improved 50–67 km/h wheelie starts without bringing back automatic high-speed wheelies.
+- Updated the rider with an orange full-face helmet, mirrored goggles, a white jersey, and trail shorts with knee pads.
+- Refined seat and handlebar foot contact, the backward lean on steep Foot Over Bars poses, and the hop between stances.
+
+Play on Windows, Android, or in your browser. The browser build supports keyboards on PC and touch controls on phones, including iPhone.
+
 ## 1.1 · iOS developer preview
 
 - Added an iPhone target with landscape play, the existing multitouch controls, and Voltup branding.
