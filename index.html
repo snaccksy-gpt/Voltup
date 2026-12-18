@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Voltup</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #171633;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		body {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	height: 100vh;
+	height: 100dvh;
+}
+
+#game {
+	position: relative;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+#canvas {
+	width: 100%;
+	height: 100%;
+}
+
+#banner {
+	box-sizing: border-box;
+	justify-self: center;
+	position: relative;
+	width: min(320px, 100%);
+	height: 50px;
+	padding: 0 42px;
+	display: grid;
+	place-items: center;
+	background: #141d2a;
+	border: 1px solid #334254;
+	color: #abbccc;
+	font: 13px system-ui, sans-serif;
+	text-align: center;
+}
+
+#banner[hidden] {
+	display: none;
+}
+
+#hide-banner {
+	position: absolute;
+	inset-inline-end: 4px;
+	inset-block-start: 4px;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #f6f9ff;
+	font: 20px system-ui, sans-serif;
+	cursor: pointer;
+}
+
+#rotate-phone {
+	display: none;
+}
+
+@media (orientation: portrait) {
+	.touch-controls #rotate-phone {
+		display: block;
+		position: absolute;
+		top: 12px;
+		left: 10px;
+		right: 10px;
+		z-index: 3;
+		padding: 12px;
+		border-radius: 8px;
+		background: #141d2a;
+		color: #f6f9ff;
+		text-align: center;
+		font: 600 15px system-ui, sans-serif;
+		pointer-events: none;
+	}
+}
+
+#hide-banner:hover,
+#hide-banner:focus-visible {
+	background: #273749;
+}
+</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta name="description" content="Play Voltup online with desktop keyboard or phone touch controls.">
+	</head>
+	<body>
+		<main id="game" aria-label="Voltup game">
+		<div id="rotate-phone" role="status">Rotate your phone to landscape for more room to play.</div>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		</main>
+		<aside id="banner" aria-label="Banner placeholder">
+			<span>Banner placeholder</span>
+			<button id="hide-banner" type="button" aria-label="Hide banner" title="Hide banner">×</button>
+		</aside>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5160496,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const canvas = document.getElementById('canvas');
+const game = document.getElementById('game');
+const banner = document.getElementById('banner');
+window.voltupTouchDefault = matchMedia('(pointer: coarse)').matches
+	|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.voltupSetTouch = (enabled) => document.body.classList.toggle('touch-controls', enabled);
+window.voltupSetTouch(window.voltupTouchDefault);
+
+function fitCanvas() {
+	const scale = window.devicePixelRatio || 1;
+	const width = Math.max(1, Math.round(game.clientWidth * scale));
+	const height = Math.max(1, Math.round(game.clientHeight * scale));
+	if (canvas.width !== width) canvas.width = width;
+	if (canvas.height !== height) canvas.height = height;
+}
+
+if (new URLSearchParams(location.search).get('banner') === '0') banner.hidden = true;
+document.getElementById('hide-banner').addEventListener('click', () => {
+	banner.hidden = true;
+	canvas.focus();
+});
+new ResizeObserver(fitCanvas).observe(game);
+window.addEventListener('resize', fitCanvas);
+fitCanvas();
+
+const engine = new Engine({ ...GODOT_CONFIG, canvas, canvasResizePolicy: 0 });
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
