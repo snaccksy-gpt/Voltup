@@ -8,10 +8,11 @@ Voltup is a 2D electric dirt bike stunt game. Hold a wheelie, link tricks, and b
 
 | Platform | File | How to play |
 | --- | --- | --- |
-| Windows (64-bit) | `Voltup.exe` | Download and run the executable. |
-| Android 7.0 or later | `Voltup.apk` | Install the APK and play in landscape. |
+| Windows (64-bit) | `VoltUp-Win.exe` | Download and run the executable. |
+| Android 7.0 or later | `VoltUp-android.apk` | Install the APK and play in landscape. |
+| iPhone developer preview | `VoltUp-IOS.zip` | Build and sign the Xcode project on a Mac. |
 
-Both builds are available on the [Voltup 1.0 release](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.0.0). The Android build uses touch controls and installs directly from the APK.
+All three downloads are available in the [Voltup 1.1 release](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0). The Android build uses touch controls and installs directly from the APK.
 
 ## Patch notes
 
