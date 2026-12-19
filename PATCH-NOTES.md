@@ -13,6 +13,13 @@
 
 - Fixed repeated motor audio cuts during wheelies. The motor and music now loop continuously in the browser, and the motor still changes pitch as you accelerate.
 
+### In-game updates
+
+- Voltup checks for a newer release at startup. When one is available, choose **Update** on the main menu.
+- On Windows and Android, the game downloads and verifies the new build before offering **Install update**. Windows replaces the portable executable and restarts. Android opens the system installer for confirmation.
+- The web Update button reloads the game to pick up the newer site build.
+- Install 1.3 manually once to get the updater for future versions.
+
 [Play online on PC or phone](https://snaccksy-gpt.github.io/Voltup/).
 
 ## 1.2 · New rides and a better garage
