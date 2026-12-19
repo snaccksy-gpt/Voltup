@@ -20,6 +20,10 @@
 - Updated the rider with an orange full-face helmet, mirrored goggles, a white jersey, and trail shorts with knee pads.
 - Refined seat and handlebar foot contact, the backward lean on steep Foot Over Bars poses, and the hop between stances.
 
+### Android stability
+
+- **Android 1.2.1 crash fixes:** Reduced graphics load to address crashes reported on the Galaxy S21 Ultra. The app now caps rendering at 60 FPS and uses a fixed internal resolution.
+
 Play on Windows, Android, or in your browser. The browser build supports keyboards on PC and touch controls on phones, including iPhone.
 
 ## 1.1 · iOS developer preview
