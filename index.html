@@ -198,7 +198,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5189392,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5191776,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const canvas = document.getElementById('canvas');
 const game = document.getElementById('game');
@@ -207,6 +207,66 @@ window.voltupTouchDefault = matchMedia('(pointer: coarse)').matches
 	|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.voltupSetTouch = (enabled) => document.body.classList.toggle('touch-controls', enabled);
 window.voltupSetTouch(window.voltupTouchDefault);
+
+// Godot 4.5 restarts web samples at the end of each loop on the game thread.
+// Loop the motor and music in Web Audio so frame timing cannot interrupt them.
+(() => {
+	let context;
+	let motor;
+	let music;
+	const gestures = ['pointerup', 'touchend', 'keydown'];
+
+	function resume() {
+		if (context && context.state !== 'running') context.resume().catch(() => {});
+	}
+
+	function loop(pcm, rate) {
+		const bytes = atob(pcm);
+		const buffer = context.createBuffer(1, bytes.length / 2, rate);
+		const samples = buffer.getChannelData(0);
+		for (let i = 0; i < samples.length; i++) {
+			const sample = bytes.charCodeAt(2 * i) | (bytes.charCodeAt(2 * i + 1) << 8);
+			samples[i] = (sample & 32768 ? sample - 65536 : sample) / 32768;
+		}
+		const source = context.createBufferSource();
+		const gain = context.createGain();
+		source.buffer = buffer;
+		source.loop = true;
+		gain.gain.value = 0;
+		source.connect(gain).connect(context.destination);
+		source.start();
+		return {source, gain};
+	}
+
+	window.voltupStopLoops = () => {
+		for (const gesture of gestures) window.removeEventListener(gesture, resume);
+		if (context) context.close().catch(() => {});
+		context = motor = music = null;
+	};
+
+	window.voltupStartLoops = (motorPCM, musicPCM, rate) => {
+		try {
+			const Audio = window.AudioContext || window.webkitAudioContext;
+			context = new Audio();
+			motor = loop(motorPCM, rate);
+			music = loop(musicPCM, rate);
+			for (const gesture of gestures) window.addEventListener(gesture, resume, {passive: true});
+			return true;
+		} catch (error) {
+			window.voltupStopLoops();
+			console.warn('Voltup audio fallback:', error);
+			return false;
+		}
+	};
+
+	window.voltupUpdateLoops = (pitch, motorLevel, musicLevel) => {
+		if (context.state !== 'running') return;
+		const now = context.currentTime;
+		motor.source.playbackRate.setTargetAtTime(pitch, now, 0.07);
+		motor.gain.gain.setTargetAtTime(motorLevel, now, 0.07);
+		music.gain.gain.setTargetAtTime(musicLevel, now, 0.07);
+	};
+})();
 
 function fitCanvas() {
 	const scale = window.devicePixelRatio || 1;
