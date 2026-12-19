@@ -1,5 +1,20 @@
 # Patch notes
 
+## 1.3 · Star bonuses and smoother web audio
+
+### Levels and rewards
+
+- Restored the original star targets for Sunset Coast, Redrock Pass, and Neon District to **25,000**, **50,000**, and **100,000** banked points.
+- Storm Docks, Hollybell Village, and Ironworks Sprint keep their higher targets of **50,000**, **100,000**, and **200,000**.
+- All six scored rides award **100**, **250**, or **500** bonus coins on exit for reaching one, two, or three stars in that run. The highest tier earned is paid once per run.
+- The level selector shows each ride's star targets and coin bonuses.
+
+### Web audio
+
+- Fixed repeated motor audio cuts during wheelies. The motor and music now loop continuously in the browser, and the motor still changes pitch as you accelerate.
+
+[Play online on PC or phone](https://snaccksy-gpt.github.io/Voltup/).
+
 ## 1.2 · New rides and a better garage
 
 ### Levels and progression
