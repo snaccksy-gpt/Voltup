@@ -1,5 +1,35 @@
 # Patch notes
 
+## 2.0 · Motocross, 3D riders and new menus
+
+### Motocross
+
+- Try the **MX Tutorial** for free on a loaner Torch 250. Buy the gas-powered Torch to race. The original electric bikes stay in Wheelie mode.
+- Ride six tracks from **Copper Ridge** through **Dune Basin**, **Frost Peak**, **Port Zero**, **Canopy Run** and **Cinder Crater**. Each track has its own score targets. Earn one star to open the next track.
+- Pump before the lip of a jump to get more airtime. Throw a Table, Whip, Nac-nac, Suicide No-Hander, Superman or Can-can. Holding a trick longer earns more points if you land it.
+- Stick a **Suicide No-Hander** for **1,500 extra points**. A soft, well-aligned **Superman** landing gives you a chance to save it for **2,200 extra points**.
+- Shortened difficult gaps so bikes with stock motors can clear them.
+
+### Menus and controls
+
+- Switch between **Wheelie** and **Motocross** in the stage selector. Locked stages show what you need to open them.
+- Larger touch targets and a redesigned pause menu put Resume, your score and your combo within easy reach.
+- Practice shopping and upgrading in a guided tutorial. Transfer progress between devices with a save code under **Settings → Transfer save**.
+- Choose **Settings → Menu music → Add MP3s** to loop a local playlist. Skip tracks, remove them or switch back to the original theme.
+
+### Graphics and animation
+
+- Customizable 3D riders and bikes in Motocross and on High graphics in Wheelie mode. Updated helmets, visors and wind-reactive shirts.
+- Whips and Tables now turn the bike in 3D. Trick poses extend as you hold them, and the rider crouches and pushes off during a pump.
+- Snow and ice on Frost Peak, asphalt and shaped ramps at Port Zero, and rear-wheel spray across all six MX tracks.
+- Faster scenery movement gives a stronger sense of speed without camera shake.
+
+### Getting started
+
+On PC, press **Space** to pump in Motocross or switch stance in Wheelie mode. Use **1–6** for MX tricks and **H** for the control list. On phones, use the on-screen controls.
+
+[Play online](https://snaccksy-gpt.github.io/Voltup/) or download **VoltUp-Win.exe** for Windows or **VoltUp-android.apk** for Android. Players on 1.3 can use **Update** from the main menu.
+
 ## 1.3 · Star bonuses and smoother web audio
 
 ### Levels and rewards
