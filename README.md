@@ -14,9 +14,11 @@ Ride electric bikes in **Wheelie** or take the gas-powered Torch 250 onto six **
 | Android 7.0 or later | `VoltUp-android.apk` | Install the APK and play in landscape. |
 | iPhone developer preview | `VoltUp-IOS.zip` | Build and sign the Xcode project on a Mac. |
 
-Get the current Windows and Android builds from [Voltup 2.0](https://github.com/snaccksy-gpt/Voltup/releases/tag/v2.0.0). For iPhone, use the browser link above or see the earlier [iOS developer preview](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0).
+Get the current Windows and Android builds from [Voltup v2.01](https://github.com/snaccksy-gpt/Voltup/releases/tag/v2.0.1). For iPhone, use the browser link above or see the earlier [iOS developer preview](https://github.com/snaccksy-gpt/Voltup/releases/tag/v1.1.0).
 
 ## Patch notes
+
+**v2.01** is a small quality-of-life update with left-side MX trick buttons, 3D crashes, more forgiving landings, improved flip scoring and a 1,000-point Wheelie Landing bonus.
 
 **2.0** adds Motocross, customizable 3D riders and bikes, a redesigned stage selector and pause menu, save transfers and local MP3 playlists.
 
@@ -24,7 +26,7 @@ Get the current Windows and Android builds from [Voltup 2.0](https://github.com/
 
 ## Motocross
 
-![Riding the Torch 250 on Copper Ridge](media/copper-ridge.png)
+![Left-side trick buttons on Copper Ridge](media/mx-controls.png)
 
 Try the **MX Tutorial** on a free loaner. Buy the **Torch 250** to race at Copper Ridge. Earn a star on each track to unlock Dune Basin, Frost Peak, Port Zero, Canopy Run and Cinder Crater in order.
 

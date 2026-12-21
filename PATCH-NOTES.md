@@ -1,5 +1,18 @@
 # Patch notes
 
+## v2.01 · Quality of life
+
+A small QoL update for Motocross and Wheelie players.
+
+- **Mobile MX controls** — The six trick buttons are now on the left. Pump, Retry, Pause, throttle, brake and lean stay where they were. The camera keeps the bike clear of the trick buttons.
+- **Wheelie Landing** — Land a jump on the rear wheel and keep the front up for **0.5 seconds** to earn **1,000 bonus points**. The bonus pays once per jump.
+- **More forgiving landings** — The suspension absorbs more of the initial kick when you touch down on one wheel. You can recover from more nose-first and rear-first landings. Severe impacts can still cause a crash.
+- **Flip scoring** — Frontflips and backflips account for the takeoff angle and retain credit through a bounce when you land successfully.
+- **3D crashes** — The rider keeps the 3D model and equipped outfit during wipeouts in both game modes.
+- **Foot Over Bars** — The forward foot goes to the bars and the other foot stays planted when switching stances.
+
+Use **Update** in the main menu, [download the Windows or Android build](https://github.com/snaccksy-gpt/Voltup/releases/tag/v2.0.1), or [play online](https://snaccksy-gpt.github.io/Voltup/). The updater displays this release as **2.0.1**.
+
 ## 2.0 · Motocross, 3D riders and new menus
 
 ### Motocross
